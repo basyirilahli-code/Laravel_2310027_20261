@@ -38,11 +38,10 @@ class ProfileController extends Controller
             'no_hp.required' => 'Nomor HP wajib diisi.',
         ]);
 
-        $user->update([
-            'name'  => $validated['name'],
-            'email' => $validated['email'],
-            'no_hp' => $validated['no_hp'],
-        ]);
+        $user->name  = $validated['name'];
+        $user->email = $validated['email'];
+        $user->no_hp = $validated['no_hp'];
+        $user->save();
 
         return response()->json([
             'success' => true,

@@ -20,6 +20,14 @@ class User extends Authenticatable
     use HasApiTokens;
 
     /**
+     * Fallback eksplisit agar mass-assignment tetap bekerja
+     * meskipun PHP Attribute #[Fillable] tidak diproses oleh server.
+     */
+    protected $fillable = ['name', 'email', 'no_hp', 'foto', 'password'];
+
+    protected $hidden = ['password', 'remember_token'];
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
